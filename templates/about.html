@@ -1,0 +1,122 @@
+
+{% extends 'base.html' %}
+
+{% block title %}About | ENV-03 Ozone Research{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4 mb-5">
+
+    <h1>About the Research</h1>
+
+    <p class="lead">
+        Ozone After Hours: A Statistical Analysis of Diurnal
+        Ground-Level Ozone Patterns
+    </p>
+
+    <hr>
+
+    <h3>Project Overview</h3>
+
+    <p>
+        This project investigates the hourly and monthly patterns
+        of ground-level ozone concentrations at CASTNET monitoring
+        station NEC602 in Newcastle, Weston County, Wyoming, USA,
+        using measured environmental data collected throughout 2024.
+    </p>
+
+    <h3>Research Objectives</h3>
+
+    <ul>
+        <li>Analyze hourly and monthly ozone concentration patterns.</li>
+        <li>Compare ozone levels under sunlit and non-sunlit conditions.</li>
+        <li>Examine the relationship between ozone, temperature,
+            solar radiation, and relative humidity.</li>
+        <li>Evaluate the consistency of findings through sensitivity analysis.</li>
+    </ul>
+
+    <h3>Research Question</h3>
+
+    <blockquote class="blockquote">
+        How do hourly ground-level ozone concentrations vary
+        throughout 2024 at CASTNET station NEC602, and how are
+        these variations associated with temperature, solar
+        radiation, and relative humidity?
+    </blockquote>
+
+    <h3>Dataset Source</h3>
+
+    <p>
+        The environmental measurements were obtained from the
+        United States Environmental Protection Agency (EPA)
+        Clean Air Status and Trends Network (CASTNET).
+    </p>
+
+    <p>
+        <strong>Monitoring Station:</strong> NEC602
+    </p>
+
+    <p>
+        <strong>Observation Period:</strong> January–December 2024
+    </p>
+
+    <p>
+        <strong>Primary Dataset:</strong> 8,021 validated records
+    </p>
+
+    <p>
+        <strong>Sensitivity Dataset:</strong> 8,693 records
+    </p>
+
+    <p>
+        <a href="https://www.epa.gov/castnet/download-data"
+           target="_blank" rel="noopener">
+            EPA CASTNET Data Download
+        </a>
+    </p>
+
+    <h3>Research Methodology</h3>
+
+    <ol>
+        <li><strong>Load:</strong> Import the original ozone and meteorological datasets.</li>
+        <li><strong>Standardize:</strong> Organize dates, measurements, and column formats.</li>
+        <li><strong>Filter:</strong> Select station NEC602 and the 2024 observation period.</li>
+        <li><strong>Clean:</strong> Validate records, handle missing values, and flag outliers.</li>
+        <li><strong>Analyze:</strong> Calculate descriptive statistics and Pearson correlations.</li>
+        <li><strong>Visualize:</strong> Generate static graphs and animated visualizations.</li>
+        <li><strong>Present:</strong> Display research findings through the Flask dashboard.</li>
+        <li><strong>Export:</strong> Prepare processed datasets and research outputs.</li>
+    </ol>
+
+    <h3>Statistical Methods</h3>
+
+    <ul>
+        <li>Mean, median, standard deviation, minimum, and maximum</li>
+        <li>Hourly and monthly ozone comparisons</li>
+        <li>Pearson correlation analysis</li>
+        <li>Sensitivity analysis using QA Level 1 and Level 3 records</li>
+        <li>Outlier detection and flagging</li>
+    </ul>
+
+    <h3>Application Technologies</h3>
+
+    <ul>
+        <li>Python</li>
+        <li>Flask Framework</li>
+        <li>Flask-SQLAlchemy and SQLite</li>
+        <li>Flask-Login and Flask-WTF</li>
+        <li>Pandas and NumPy</li>
+        <li>Matplotlib</li>
+        <li>HTML, CSS, and Bootstrap</li>
+    </ul>
+
+    <hr>
+
+    <p class="text-muted">
+        ENV-03 Environmental Engineering Research Project |
+        TUP Electronics Engineering
+    </p>
+
+</div>
+
+{% endblock %}

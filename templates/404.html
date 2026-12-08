@@ -1,0 +1,146 @@
+
+{% extends 'base.html' %}
+
+{% block title %}404 - Page Not Found | Ozone After Hours{% endblock %}
+
+{% block content %}
+
+<style>
+    .error-page {
+        min-height: 72vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 45px 15px;
+        text-align: center;
+    }
+
+    .error-content {
+        max-width: 650px;
+        animation: errorEnter .8s ease;
+    }
+
+    .error-code {
+        font-size: clamp(100px, 22vw, 190px);
+        font-weight: 900;
+        line-height: 1;
+        letter-spacing: -10px;
+        color: #9BFF36;
+        text-shadow: 0 0 25px rgba(155,255,54,.25),
+                     0 0 65px rgba(155,255,54,.12);
+        animation: errorGlow 3s ease-in-out infinite alternate;
+    }
+
+    .error-tag {
+        display: inline-block;
+        padding: 8px 15px;
+        border: 1px solid rgba(155,255,54,.3);
+        border-radius: 30px;
+        background: rgba(155,255,54,.07);
+        color: #9BFF36;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 2px;
+        margin-bottom: 22px;
+    }
+
+    .error-content h2 {
+        color: #F0FFF4;
+        font-size: clamp(25px, 5vw, 36px);
+        font-weight: 800;
+        margin: 20px 0 12px;
+    }
+
+    .error-content p {
+        color: #A8BDAF;
+        line-height: 1.8;
+        margin-bottom: 28px;
+    }
+
+    .error-home {
+        display: inline-block;
+        padding: 13px 24px;
+        border-radius: 9px;
+        background: #9BFF36;
+        color: #07110D;
+        font-weight: 800;
+        text-decoration: none;
+        transition: .3s ease;
+    }
+
+    .error-home:hover {
+        background: #00F5A0;
+        color: #07110D;
+        transform: translateY(-3px);
+        box-shadow: 0 0 22px rgba(155,255,54,.25);
+    }
+
+    .error-decoration {
+        color: #526B5A;
+        font-size: 13px;
+        letter-spacing: 3px;
+        margin-top: 35px;
+    }
+
+    @keyframes errorGlow {
+        from {
+            text-shadow: 0 0 20px rgba(155,255,54,.2);
+        }
+        to {
+            text-shadow: 0 0 35px rgba(155,255,54,.5),
+                         0 0 75px rgba(155,255,54,.15);
+        }
+    }
+
+    @keyframes errorEnter {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .error-content,
+        .error-code {
+            animation: none;
+        }
+    }
+</style>
+
+<div class="error-page">
+
+    <div class="error-content">
+
+        <span class="error-tag">
+            <i class="bi bi-exclamation-triangle me-2"></i>
+            SYSTEM ERROR / 404
+        </span>
+
+        <div class="error-code">404</div>
+
+        <h2>Page Not Found</h2>
+
+        <p>
+            Looks like this page is outside our research zone.
+            The address may be incorrect, or the page may have
+            been moved or removed.
+        </p>
+
+        <a href="{{ url_for('home') }}" class="error-home">
+            <i class="bi bi-house-door-fill me-2"></i>
+            RETURN TO HOME
+        </a>
+
+        <div class="error-decoration">
+            OZONE AFTER HOURS // CONNECTION INTERRUPTED
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

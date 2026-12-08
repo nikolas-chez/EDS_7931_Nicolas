@@ -1,0 +1,553 @@
+
+{% extends "base.html" %}
+
+{% block title %}Research Analysis | Ozone After Hours{% endblock %}
+
+{% block content %}
+
+<style>
+.research-page {
+    --green: #9BFF36;
+    --mint: #00F5A0;
+    --bg: #07110D;
+    --panel: #10251B;
+    --panel2: #0B1B12;
+    --muted: #A8BDAF;
+    color: #F0FFF4;
+    padding: 30px 0 60px;
+}
+
+.research-page h1,
+.research-page h2,
+.research-page h3,
+.research-page h4 {
+    color: var(--green);
+}
+
+.research-hero {
+    padding: 35px;
+    border: 1px solid rgba(155,255,54,.2);
+    border-radius: 18px;
+    background: linear-gradient(135deg,#10251B,#07110D);
+    margin-bottom: 28px;
+}
+
+.research-tag {
+    color: var(--green);
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 800;
+}
+
+.research-hero p,
+.research-card p,
+.research-card li {
+    color: var(--muted);
+}
+
+.research-card {
+    background: var(--panel) !important;
+    border: 1px solid rgba(155,255,54,.17) !important;
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 22px;
+    color: #F0FFF4;
+    box-shadow: 0 10px 25px rgba(0,0,0,.16);
+}
+
+.research-card h3 {
+    font-size: 20px;
+    margin-bottom: 18px;
+}
+
+.research-stat {
+    background: var(--panel2);
+    border: 1px solid rgba(155,255,54,.15);
+    border-radius: 12px;
+    padding: 18px;
+    height: 100%;
+}
+
+.research-stat small {
+    color: var(--muted);
+    display: block;
+    margin-bottom: 8px;
+}
+
+.research-stat strong {
+    color: var(--green);
+    font-size: 25px;
+}
+
+.research-table {
+    width: 100%;
+    border-collapse: collapse;
+    color: #D7E9DC;
+}
+
+.research-table th,
+.research-table td {
+    padding: 12px;
+    border-bottom: 1px solid rgba(155,255,54,.12);
+    text-align: left;
+}
+
+.research-table th {
+    color: var(--green);
+    background: #0B1B12;
+}
+
+.research-table td {
+    background: #10251B;
+}
+
+.research-graph {
+    width: 100%;
+    display: block;
+    border-radius: 10px;
+    background: white;
+    margin-top: 12px;
+}
+
+.graph-caption {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+.animation-frame {
+    display: block;
+    width: 100%;
+    height: 460px;
+    border: 1px solid rgba(155,255,54,.2);
+    border-radius: 12px;
+    background: white;
+    margin-top: 15px;
+}
+
+.research-download {
+    display: inline-block;
+    padding: 11px 17px;
+    border-radius: 8px;
+    background: var(--green);
+    color: #07110D;
+    text-decoration: none;
+    font-weight: 800;
+    transition: .25s ease;
+}
+
+.research-download:hover {
+    background: var(--mint);
+    color: #07110D;
+    transform: translateY(-2px);
+}
+
+.research-note {
+    border-left: 3px solid var(--green);
+    background: #0B1B12;
+    padding: 15px;
+    border-radius: 5px;
+    color: var(--muted);
+    margin-top: 15px;
+}
+
+@media(max-width:768px) {
+    .research-hero {
+        padding: 24px;
+    }
+
+    .research-card {
+        padding: 18px;
+    }
+
+    .animation-frame {
+        height: 350px;
+    }
+
+    .research-table {
+        font-size: 12px;
+    }
+}
+</style>
+
+<div class="container research-page">
+
+    {% if results %}
+
+    <!-- HEADER -->
+    <section class="research-hero">
+        <span class="research-tag">
+            ENV-03 / RESEARCH DATA CENTER
+        </span>
+
+        <h1 class="mt-3">Dataset and Research Analysis</h1>
+
+        <p>
+            Ozone After Hours: A Statistical Analysis of
+            Diurnal Ground-Level Ozone Patterns
+        </p>
+
+        <p class="mb-0">
+            CASTNET Station NEC602 · Wyoming, USA · 2024
+        </p>
+    </section>
+
+    <!-- DATASET OVERVIEW -->
+    <section class="research-card">
+        <h3><i class="bi bi-database me-2"></i>Dataset Information</h3>
+
+        <div class="row g-3">
+            <div class="col-md-4">
+                <div class="research-stat">
+                    <small>Station</small>
+                    <strong>NEC602</strong>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="research-stat">
+                    <small>Research Period</small>
+                    <strong>2024</strong>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="research-stat">
+                    <small>Analysis Status</small>
+                    <strong style="font-size:19px;">{{ results.status }}</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="research-note">
+            <strong>Research Question:</strong>
+            How do hourly ground-level ozone concentrations vary
+            throughout 2024 at CASTNET station NEC602, and how are
+            these variations associated with temperature, solar
+            radiation, and relative humidity?
+        </div>
+    </section>
+
+    <!-- PRIMARY AND SENSITIVITY DATASETS -->
+    <section class="research-card">
+        <h3><i class="bi bi-bar-chart-line me-2"></i>Dataset Comparison</h3>
+
+        <div class="row g-3">
+
+            <div class="col-md-6">
+                <div class="research-stat">
+                    <small>Primary Dataset · QA Level 3</small>
+
+                    <strong>
+                        {{ results.analysis.primary_records }}
+                    </strong>
+
+                    <p class="mt-2 mb-1">Validated records</p>
+
+                    <p>
+                        Mean ozone:
+                        <strong>
+                            {{ "%.2f"|format(results.analysis.primary_statistics.OZONE.mean) }}
+                            ppb
+                        </strong>
+                    </p>
+
+                    <a href="{{ url_for('export_dataset', dataset_type='primary') }}"
+                       class="research-download mt-2">
+                        <i class="bi bi-download"></i>
+                        Download Primary CSV
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="research-stat">
+                    <small>Sensitivity Dataset · QA Levels 1 and 3</small>
+
+                    <strong>
+                        {{ results.analysis.sensitivity_records }}
+                    </strong>
+
+                    <p class="mt-2 mb-1">Validated and preliminary records</p>
+
+                    <p>
+                        Mean ozone:
+                        <strong>
+                            {{ "%.2f"|format(results.analysis.sensitivity_statistics.OZONE.mean) }}
+                            ppb
+                        </strong>
+                    </p>
+
+                    <a href="{{ url_for('export_dataset', dataset_type='sensitivity') }}"
+                       class="research-download mt-2">
+                        <i class="bi bi-download"></i>
+                        Download Sensitivity CSV
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="research-note">
+            The sensitivity dataset includes eligible QA Level 1
+            observations alongside QA Level 3 observations.
+            It helps assess how the broader quality-assurance
+            selection affects the findings.
+        </div>
+    </section>
+
+    <!-- STATISTICS -->
+    <section class="research-card">
+        <h3><i class="bi bi-calculator me-2"></i>Statistical Summary</h3>
+
+        <p><strong>Primary Ozone Statistics</strong></p>
+
+        <div class="table-responsive">
+            <table class="research-table">
+                <thead>
+                    <tr>
+                        <th>Measure</th>
+                        <th>Ozone (ppb)</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for key, value in results.analysis.primary_statistics.OZONE.items() %}
+                    <tr>
+                        <td>{{ key|replace('_',' ')|title }}</td>
+                        <td>
+                            {% if value is number %}
+                                {{ "%.3f"|format(value) }}
+                            {% else %}
+                                {{ value }}
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <p class="mt-4">
+            <strong>Data Quality and Cleaning</strong>
+        </p>
+
+        <div class="table-responsive">
+            <table class="research-table">
+                <thead>
+                    <tr>
+                        <th>Measure</th>
+                        <th>Primary</th>
+                        <th>Sensitivity</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Original Records</td>
+                        <td>{{ results.cleaning.primary.original_records }}</td>
+                        <td>{{ results.cleaning.sensitivity.original_records }}</td>
+                    </tr>
+
+                    <tr>
+                        <td>Cleaned Records</td>
+                        <td>{{ results.cleaning.primary.cleaned_records }}</td>
+                        <td>{{ results.cleaning.sensitivity.cleaned_records }}</td>
+                    </tr>
+
+                    <tr>
+                        <td>Flagged Outliers</td>
+                        <td>{{ results.cleaning.primary.flagged_outliers }}</td>
+                        <td>{{ results.cleaning.sensitivity.flagged_outliers }}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p class="graph-caption">
+            Outliers are flagged for examination and are not automatically
+            removed solely because they fall outside the IQR thresholds.
+        </p>
+    </section>
+
+    <!-- CORRELATION -->
+    <section class="research-card">
+        <h3><i class="bi bi-diagram-3 me-2"></i>Correlation Analysis</h3>
+
+        <div class="table-responsive">
+            <table class="research-table">
+                <thead>
+                    <tr>
+                        <th>Variables</th>
+                        <th>Pearson Correlation (r)</th>
+                        <th>Relationship</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Ozone and Temperature</td>
+                        <td>{{ "%.3f"|format(results.analysis.correlations.OZONE.TEMPERATURE) }}</td>
+                        <td>Positive</td>
+                    </tr>
+
+                    <tr>
+                        <td>Ozone and Solar Radiation</td>
+                        <td>{{ "%.3f"|format(results.analysis.correlations.OZONE.SOLAR_RADIATION) }}</td>
+                        <td>Positive</td>
+                    </tr>
+
+                    <tr>
+                        <td>Ozone and Relative Humidity</td>
+                        <td>{{ "%.3f"|format(results.analysis.correlations.OZONE.RELATIVE_HUMIDITY) }}</td>
+                        <td>Negative</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="research-note">
+            Correlation describes statistical association between variables.
+            It does not establish that one variable causes another.
+        </div>
+    </section>
+
+    <!-- STATIC GRAPHS -->
+    <section class="research-card">
+        <h3><i class="bi bi-graph-up me-2"></i>Research Visualizations</h3>
+
+        <div class="mb-5">
+            <h4>01. Hourly Ozone Profile</h4>
+
+            <img class="research-graph"
+                 src="{{ url_for('static', filename='images/graphs/01_hourly_ozone_profile.png') }}"
+                 alt="Hourly ozone profile"
+                 loading="lazy">
+
+            <p class="graph-caption">
+                Average ozone concentration across the 24 hours of the day.
+            </p>
+        </div>
+
+        <div class="mb-5">
+            <h4>02. Monthly Ozone Variation</h4>
+
+            <img class="research-graph"
+                 src="{{ url_for('static', filename='images/graphs/02_monthly_ozone_variation.png') }}"
+                 alt="Monthly ozone variation"
+                 loading="lazy">
+
+            <p class="graph-caption">
+                Monthly ozone variation using the sensitivity dataset,
+                including eligible August observations.
+            </p>
+        </div>
+
+        <div class="mb-5">
+            <h4>03. Sunlit and Non-Sunlit Comparison</h4>
+
+            <img class="research-graph"
+                 src="{{ url_for('static', filename='images/graphs/03_sunlit_comparison.png') }}"
+                 alt="Sunlit ozone comparison"
+                 loading="lazy">
+
+            <p class="graph-caption">
+                Comparison of ozone concentrations during measured
+                sunlight and no measured sunlight conditions.
+            </p>
+        </div>
+
+        <div>
+            <h4>04. Ozone and Temperature</h4>
+
+            <img class="research-graph"
+                 src="{{ url_for('static', filename='images/graphs/04_ozone_vs_temperature.png') }}"
+                 alt="Ozone versus temperature"
+                 loading="lazy">
+
+            <p class="graph-caption">
+                Relationship between ground-level ozone and temperature.
+            </p>
+        </div>
+    </section>
+
+    <!-- DATA ANIMATIONS -->
+    <section class="research-card">
+        <h3><i class="bi bi-film me-2"></i>Animated Data Visualizations</h3>
+
+        <div class="mb-5">
+            <h4>05. Daily Ozone Progression</h4>
+
+            <p>
+                Animated visualization of daily ozone changes throughout
+                the research period.
+            </p>
+
+            <iframe
+                src="{{ url_for('static', filename='animations/05_daily_ozone_progression.html') }}"
+                class="animation-frame"
+                title="Daily ozone progression animation"
+                loading="lazy">
+            </iframe>
+        </div>
+
+        <div>
+            <h4>06. Monthly Ozone Heatmap</h4>
+
+            <p>
+                Animated monthly progression of hourly ozone patterns.
+                Missing August observations remain visibly unpopulated
+                in the primary dataset.
+            </p>
+
+            <iframe
+                src="{{ url_for('static', filename='animations/06_monthly_ozone_heatmap.html') }}"
+                class="animation-frame"
+                title="Monthly ozone heatmap animation"
+                loading="lazy">
+            </iframe>
+        </div>
+    </section>
+
+    <!-- METHODOLOGY -->
+    <section class="research-card">
+        <h3><i class="bi bi-journal-text me-2"></i>Interpretation and Methodology</h3>
+
+        <ul>
+            <li>Dataset restricted to CASTNET station NEC602 for 2024.</li>
+            <li>Primary analysis uses eligible QA Level 3 records.</li>
+            <li>Sensitivity analysis includes eligible QA Level 1 and Level 3 records.</li>
+            <li>Ozone and meteorological observations are matched by station and timestamp.</li>
+            <li>Missing and physically invalid measurements are checked during cleaning.</li>
+            <li>IQR is used to flag potential outliers without automatically discarding them.</li>
+            <li>Hourly, monthly, sunlight-group, and correlation analyses are performed.</li>
+        </ul>
+
+        <div class="research-note">
+            Results represent observations from one monitoring station.
+            Findings should not automatically be generalized to every
+            location or interpreted as causal effects.
+        </div>
+    </section>
+
+    {% else %}
+
+    <section class="research-card">
+        <h3>Research Data Unavailable</h3>
+
+        <p>
+            The research pipeline could not load the dataset.
+            Please return to the dashboard and try refreshing the analysis.
+        </p>
+
+        <a href="{{ url_for('dashboard') }}"
+           class="research-download">
+            Return to Dashboard
+        </a>
+    </section>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

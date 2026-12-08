@@ -1,0 +1,320 @@
+
+{% extends 'base.html' %}
+
+{% block title %}My Profile | Ozone After Hours{% endblock %}
+
+{% block content %}
+
+<style>
+    .profile-hero {
+        background: linear-gradient(135deg, #10251B, #07110D);
+        border: 1px solid rgba(155,255,54,.2);
+        border-radius: 20px;
+        padding: 35px;
+        margin-top: 30px;
+    }
+
+    .profile-layout {
+        display: grid;
+        grid-template-columns: 1fr 1.5fr;
+        gap: 22px;
+        margin-top: 25px;
+    }
+
+    .profile-card {
+        background: #10251B;
+        border: 1px solid rgba(155,255,54,.17);
+        border-radius: 17px;
+        padding: 28px;
+        transition: .3s ease;
+    }
+
+    .profile-card:hover {
+        border-color: rgba(155,255,54,.4);
+        box-shadow: 0 10px 30px rgba(155,255,54,.05);
+    }
+
+    .profile-avatar {
+        width: 145px;
+        height: 145px;
+        margin: 0 auto 20px;
+        border-radius: 50%;
+        border: 3px solid #9BFF36;
+        box-shadow: 0 0 25px rgba(155,255,54,.15);
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #07110D;
+    }
+
+    .profile-avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .profile-avatar i {
+        color: #9BFF36;
+        font-size: 65px;
+    }
+
+    .profile-name {
+        color: #9BFF36;
+        font-size: 23px;
+        font-weight: 800;
+        overflow-wrap: anywhere;
+    }
+
+    .profile-email {
+        color: #A8BDAF;
+        font-size: 13px;
+        overflow-wrap: anywhere;
+    }
+
+    .profile-tag {
+        display: inline-block;
+        color: #9BFF36;
+        background: rgba(155,255,54,.08);
+        border: 1px solid rgba(155,255,54,.2);
+        padding: 6px 12px;
+        border-radius: 30px;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 1.5px;
+    }
+
+    .profile-card h3 {
+        font-size: 20px;
+        font-weight: 800;
+        margin-bottom: 8px;
+    }
+
+    .profile-card label {
+        display: block;
+        color: #D7E9DC;
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .profile-card input[type="text"] {
+        width: 100%;
+        padding: 12px 14px;
+        background: #07110D;
+        color: #F0FFF4;
+        border: 1px solid rgba(155,255,54,.2);
+        border-radius: 9px;
+        margin-bottom: 20px;
+        transition: .25s ease;
+    }
+
+    .profile-card input[type="text"]:focus {
+        outline: none;
+        border-color: #9BFF36;
+        box-shadow: 0 0 0 3px rgba(155,255,54,.1);
+    }
+
+    .profile-card input[type="file"] {
+        width: 100%;
+        padding: 12px;
+        background: #07110D;
+        color: #A8BDAF;
+        border: 1px dashed rgba(155,255,54,.35);
+        border-radius: 9px;
+        margin-bottom: 22px;
+        font-size: 12px;
+    }
+
+    .profile-button {
+        width: 100%;
+        padding: 13px;
+        background: #9BFF36;
+        color: #07110D;
+        border: 1px solid #9BFF36;
+        border-radius: 9px;
+        font-weight: 800;
+        transition: .3s ease;
+    }
+
+    .profile-button:hover {
+        background: #00F5A0;
+        border-color: #00F5A0;
+        transform: translateY(-2px);
+        box-shadow: 0 0 20px rgba(155,255,54,.2);
+    }
+
+    .profile-info {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        padding: 14px;
+        background: rgba(155,255,54,.04);
+        border: 1px solid rgba(155,255,54,.1);
+        border-radius: 10px;
+        margin-top: 12px;
+    }
+
+    .profile-info i {
+        color: #9BFF36;
+        font-size: 20px;
+    }
+
+    .profile-info small {
+        display: block;
+        color: #A8BDAF;
+    }
+
+    .profile-info strong {
+        color: #F0FFF4;
+        overflow-wrap: anywhere;
+    }
+
+    @media(max-width:768px) {
+        .profile-layout {
+            grid-template-columns: 1fr;
+        }
+
+        .profile-hero {
+            padding: 25px;
+        }
+    }
+</style>
+
+<div class="container mb-5">
+
+    <!-- PAGE HEADER -->
+    <section class="profile-hero">
+
+        <span class="profile-tag">
+            ACCOUNT / PERSONAL SETTINGS
+        </span>
+
+        <h1 class="mt-3 mb-2">
+            My <span style="color:#9BFF36;">Profile</span>
+        </h1>
+
+        <p class="mb-0">
+            Manage your personal information and profile picture.
+        </p>
+
+    </section>
+
+    <div class="profile-layout">
+
+        <!-- PROFILE PREVIEW -->
+        <section class="profile-card text-center">
+
+            <div class="profile-avatar">
+
+                {% if user.image_filename %}
+                    <img
+                        src="{{ url_for('static', filename='uploads/' + user.image_filename) }}"
+                        alt="Profile Picture">
+                {% else %}
+                    <i class="bi bi-person-fill"></i>
+                {% endif %}
+
+            </div>
+
+            <span class="profile-tag">YOUR ACCOUNT</span>
+
+            <h2 class="profile-name mt-3">
+                {{ user.display_name or user.email }}
+            </h2>
+
+            <p class="profile-email">
+                {{ user.email }}
+            </p>
+
+            <hr>
+
+            <div class="text-start">
+
+                <div class="profile-info">
+                    <i class="bi bi-person-badge"></i>
+                    <div>
+                        <small>Display Name</small>
+                        <strong>{{ user.display_name or 'Not set' }}</strong>
+                    </div>
+                </div>
+
+                <div class="profile-info">
+                    <i class="bi bi-envelope"></i>
+                    <div>
+                        <small>Email Address</small>
+                        <strong>{{ user.email }}</strong>
+                    </div>
+                </div>
+
+                <div class="profile-info">
+                    <i class="bi bi-shield-check"></i>
+                    <div>
+                        <small>Account Status</small>
+                        <strong>Registered User</strong>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- EDIT PROFILE -->
+        <section class="profile-card">
+
+            <span class="profile-tag">EDIT INFORMATION</span>
+
+            <h3 class="mt-3">
+                Update Your Profile
+            </h3>
+
+            <p class="mb-4">
+                Change how your account appears in the research portal.
+            </p>
+
+            <form method="POST" enctype="multipart/form-data">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <label for="display_name">
+                    <i class="bi bi-person me-1" style="color:#9BFF36;"></i>
+                    Display Name
+                </label>
+
+                <input
+                    type="text"
+                    id="display_name"
+                    name="display_name"
+                    value="{{ user.display_name or '' }}"
+                    placeholder="Enter your display name"
+                    required>
+
+                <label for="profile_image">
+                    <i class="bi bi-image me-1" style="color:#9BFF36;"></i>
+                    Profile Picture
+                </label>
+
+                <input
+                    type="file"
+                    id="profile_image"
+                    name="profile_image"
+                    accept=".jpg,.jpeg,.png">
+
+                <p class="small mb-4">
+                    <i class="bi bi-info-circle me-1" style="color:#9BFF36;"></i>
+                    Accepted formats: JPG, JPEG, and PNG.
+                </p>
+
+                <button type="submit" class="profile-button">
+                    <i class="bi bi-check-circle me-2"></i>
+                    SAVE PROFILE CHANGES
+                </button>
+
+            </form>
+
+        </section>
+
+    </div>
+
+</div>
+
+{% endblock %}

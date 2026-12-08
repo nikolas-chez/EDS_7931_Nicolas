@@ -1,0 +1,280 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    .home-hero {
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(135deg, #10251B, #07110D 75%);
+        border: 1px solid rgba(155, 255, 54, 0.2);
+        border-radius: 24px;
+        padding: 65px 45px;
+        margin-top: 30px;
+        box-shadow: 0 15px 50px rgba(0, 0, 0, 0.25);
+    }
+
+    .home-hero::before {
+        content: "";
+        position: absolute;
+        width: 350px;
+        height: 350px;
+        background: rgba(155, 255, 54, 0.09);
+        border-radius: 50%;
+        filter: blur(70px);
+        right: -100px;
+        top: -120px;
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 1;
+        max-width: 750px;
+    }
+
+    .hero-tag {
+        display: inline-block;
+        color: #9BFF36;
+        background: rgba(155, 255, 54, 0.09);
+        border: 1px solid rgba(155, 255, 54, 0.3);
+        border-radius: 30px;
+        padding: 8px 15px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        margin-bottom: 22px;
+    }
+
+    .hero-title {
+        font-size: clamp(38px, 6vw, 65px);
+        line-height: 1.08;
+        font-weight: 800;
+        margin-bottom: 22px;
+    }
+
+    .hero-title span {
+        color: #9BFF36;
+        text-shadow: 0 0 25px rgba(155, 255, 54, 0.2);
+    }
+
+    .hero-description {
+        font-size: 17px;
+        max-width: 620px;
+        margin-bottom: 30px;
+    }
+
+    .hero-button {
+        display: inline-block;
+        background: #9BFF36;
+        color: #07110D;
+        padding: 13px 24px;
+        border-radius: 9px;
+        font-weight: 800;
+        margin: 5px 8px 5px 0;
+        transition: 0.3s ease;
+    }
+
+    .hero-button:hover {
+        background: #00F5A0;
+        color: #07110D;
+        transform: translateY(-3px);
+        box-shadow: 0 0 22px rgba(155, 255, 54, 0.25);
+    }
+
+    .hero-button.secondary {
+        background: transparent;
+        color: #9BFF36;
+        border: 1px solid #9BFF36;
+    }
+
+    .hero-button.secondary:hover {
+        background: rgba(155, 255, 54, 0.1);
+    }
+
+    .home-section {
+        margin-top: 55px;
+        margin-bottom: 40px;
+    }
+
+    .home-card {
+        height: 100%;
+        background: #10251B;
+        border: 1px solid rgba(155, 255, 54, 0.15);
+        border-radius: 16px;
+        padding: 25px;
+        transition: 0.3s ease;
+    }
+
+    .home-card:hover {
+        transform: translateY(-6px);
+        border-color: #9BFF36;
+        box-shadow: 0 10px 30px rgba(155, 255, 54, 0.07);
+    }
+
+    .home-icon {
+        font-size: 30px;
+        color: #9BFF36;
+        margin-bottom: 15px;
+    }
+
+    .home-card h4 {
+        color: #F0FFF4;
+        font-weight: 700;
+        margin-bottom: 12px;
+    }
+
+    .home-card p {
+        margin-bottom: 0;
+    }
+
+    .student-panel {
+        background: linear-gradient(110deg, #10251B, #0D1B14);
+        border: 1px solid rgba(155, 255, 54, 0.2);
+        border-radius: 16px;
+        padding: 28px;
+        margin-bottom: 40px;
+    }
+
+    .student-name {
+        color: #9BFF36;
+        font-size: 25px;
+        font-weight: 800;
+    }
+
+    @media (max-width: 768px) {
+        .home-hero {
+            padding: 40px 24px;
+        }
+
+        .hero-description {
+            font-size: 15px;
+        }
+    }
+</style>
+
+<div class="container mb-5">
+
+    <!-- HERO SECTION -->
+    <section class="home-hero">
+        <div class="hero-content">
+
+            <div class="hero-tag">
+                ENV-03 // ENVIRONMENTAL ENGINEERING
+            </div>
+
+            <h1 class="hero-title">
+                OZONE <span>AFTER HOURS</span>
+            </h1>
+
+            <p class="hero-description">
+                Exploring the hidden patterns of ground-level ozone.
+                Discover how ozone concentrations change throughout the
+                day and how temperature, solar radiation, and humidity
+                relate to these changes.
+            </p>
+
+            <a href="{{ url_for('dashboard') }}" class="hero-button">
+                <i class="bi bi-graph-up-arrow"></i>
+                Explore Dashboard
+            </a>
+
+            <a href="{{ url_for('about') }}" class="hero-button secondary">
+                <i class="bi bi-info-circle"></i>
+                About This Research
+            </a>
+
+        </div>
+    </section>
+
+    <!-- RESEARCH INTRODUCTION -->
+    <section class="home-section text-center">
+
+        <span class="hero-tag">THE RESEARCH</span>
+
+        <h2>Understanding the Daily Ozone Cycle</h2>
+
+        <p class="mx-auto" style="max-width: 750px;">
+            This project analyzes hourly ground-level ozone measurements
+            from CASTNET station NEC602 in Wyoming, USA, covering 2024.
+            Statistical analysis and data visualization help reveal
+            patterns and relationships in the collected observations.
+        </p>
+
+    </section>
+
+    <!-- FEATURE CARDS -->
+    <section class="row g-4 mb-5">
+
+        <div class="col-md-4">
+            <div class="home-card">
+                <div class="home-icon">
+                    <i class="bi bi-clock-history"></i>
+                </div>
+                <h4>Hourly Patterns</h4>
+                <p>
+                    Examine how ozone concentrations rise and fall
+                    across different hours of the day.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="home-card">
+                <div class="home-icon">
+                    <i class="bi bi-cloud-sun"></i>
+                </div>
+                <h4>Weather Relationships</h4>
+                <p>
+                    Explore ozone's statistical relationships with
+                    temperature, solar radiation, and humidity.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="home-card">
+                <div class="home-icon">
+                    <i class="bi bi-bar-chart-line"></i>
+                </div>
+                <h4>Data Visualization</h4>
+                <p>
+                    Discover the results through statistical graphs
+                    and animated data visualizations.
+                </p>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- STUDENT INFORMATION -->
+    <section class="student-panel">
+        <div class="row align-items-center">
+
+            <div class="col-md-8">
+                <span class="hero-tag">PROJECT DEVELOPER</span>
+
+                <h3 class="student-name">
+                    Franchesca Nicolas
+                </h3>
+
+                <p class="mb-1">
+                    BSECE 1B
+                </p>
+
+                <p class="mb-0">
+                    Technological University of the Philippines
+                </p>
+            </div>
+
+            <div class="col-md-4 text-md-end mt-3 mt-md-0">
+                <h5 style="color: #9BFF36;">ENV-03</h5>
+                <p class="mb-0">Diurnal Ozone Cycles</p>
+            </div>
+
+        </div>
+    </section>
+
+</div>
+
+{% endblock %}

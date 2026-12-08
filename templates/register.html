@@ -1,0 +1,282 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Sign Up | Ozone After Hours{% endblock %}
+
+{% block content %}
+
+<style>
+    .register-wrapper {
+        min-height: 75vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 45px 15px;
+    }
+
+    .register-card {
+        width: 100%;
+        max-width: 440px;
+        padding: 38px;
+        border-radius: 20px;
+        background: linear-gradient(145deg, #10251B, #0D1B14);
+        border: 1px solid rgba(155,255,54,.22);
+        box-shadow: 0 15px 45px rgba(0,0,0,.3),
+                    0 0 25px rgba(155,255,54,.04);
+        animation: registerReveal .8s ease both;
+    }
+
+    @keyframes registerReveal {
+        from {
+            opacity: 0;
+            transform: translateY(35px) scale(.97);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+
+    .register-logo {
+        width: 75px;
+        height: 75px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 22px;
+        border-radius: 50%;
+        background: rgba(155,255,54,.1);
+        border: 1px solid rgba(155,255,54,.4);
+        color: #9BFF36;
+        font-size: 32px;
+        box-shadow: 0 0 25px rgba(155,255,54,.1);
+    }
+
+    .register-card h2 {
+        text-align: center;
+        font-size: 29px;
+        font-weight: 800;
+        color: #F0FFF4;
+        margin-bottom: 8px;
+    }
+
+    .register-subtitle {
+        text-align: center;
+        color: #A8BDAF;
+        font-size: 14px;
+        margin-bottom: 30px;
+    }
+
+    .register-tag {
+        display: block;
+        text-align: center;
+        color: #9BFF36;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 2px;
+        margin-bottom: 12px;
+    }
+
+    .register-card label {
+        display: block;
+        color: #D7E9DC;
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .register-card input {
+        width: 100%;
+        padding: 12px 14px;
+        margin-bottom: 17px;
+        background: #07110D;
+        color: #F0FFF4;
+        border: 1px solid rgba(155,255,54,.2);
+        border-radius: 9px;
+        transition: .25s ease;
+    }
+
+    .register-card input:focus {
+        outline: none;
+        border-color: #9BFF36;
+        box-shadow: 0 0 0 3px rgba(155,255,54,.1);
+    }
+
+    .register-card input::placeholder {
+        color: #718579;
+    }
+
+    .password-wrapper {
+        position: relative;
+    }
+
+    .password-wrapper input {
+        padding-right: 45px;
+    }
+
+    .password-toggle {
+        position: absolute;
+        right: 13px;
+        top: 11px;
+        color: #9BFF36;
+        background: transparent;
+        border: none;
+        padding: 3px;
+        cursor: pointer;
+    }
+
+    .register-button {
+        width: 100%;
+        padding: 13px;
+        border: 1px solid #9BFF36;
+        border-radius: 9px;
+        background: #9BFF36;
+        color: #07110D;
+        font-weight: 800;
+        letter-spacing: .5px;
+        transition: .3s ease;
+    }
+
+    .register-button:hover {
+        background: #00F5A0;
+        border-color: #00F5A0;
+        transform: translateY(-2px);
+        box-shadow: 0 0 20px rgba(155,255,54,.2);
+    }
+
+    .register-divider {
+        height: 1px;
+        background: rgba(155,255,54,.13);
+        margin: 24px 0 18px;
+    }
+
+    .register-footer {
+        text-align: center;
+        color: #A8BDAF;
+        font-size: 13px;
+        margin-bottom: 0;
+    }
+
+    .register-footer a {
+        color: #9BFF36;
+        font-weight: 700;
+    }
+
+    .register-footer a:hover {
+        color: #00F5A0;
+    }
+
+    @media(max-width:480px) {
+        .register-card {
+            padding: 28px 22px;
+        }
+    }
+</style>
+
+<div class="container">
+
+    <div class="register-wrapper">
+
+        <div class="register-card">
+
+            <!-- LOGO -->
+            <div class="register-logo">
+                <i class="bi bi-person-plus"></i>
+            </div>
+
+            <span class="register-tag">
+                OZONE AFTER HOURS / NEW ACCOUNT
+            </span>
+
+            <h2>Create Account</h2>
+
+            <p class="register-subtitle">
+                Join the ENV-03 Ozone Research Portal.
+            </p>
+
+            <!-- REGISTRATION FORM -->
+            <form method="POST">
+
+                {{ form.hidden_tag() }}
+
+                <label for="email">
+                    <i class="bi bi-envelope me-1" style="color:#9BFF36;"></i>
+                    {{ form.email.label.text }}
+                </label>
+
+                {{ form.email(
+                    class="form-control",
+                    placeholder="Enter your email",
+                    autocomplete="email"
+                ) }}
+
+                <label for="password">
+                    <i class="bi bi-key me-1" style="color:#9BFF36;"></i>
+                    {{ form.password.label.text }}
+                </label>
+
+                <div class="password-wrapper">
+
+                    {{ form.password(
+                        class="form-control",
+                        placeholder="Create a password",
+                        autocomplete="new-password"
+                    ) }}
+
+                    <button type="button"
+                            class="password-toggle"
+                            onclick="toggleRegisterPassword()"
+                            aria-label="Show or hide password">
+                        <i class="bi bi-eye" id="registerEye"></i>
+                    </button>
+
+                </div>
+
+                <div class="mt-2">
+                    {{ form.submit(
+                        class="register-button",
+                        value="CREATE ACCOUNT"
+                    ) }}
+                </div>
+
+            </form>
+
+            <div class="register-divider"></div>
+
+            <p class="register-footer">
+                Already have an account?
+                <a href="{{ url_for('login') }}">Sign in</a>
+            </p>
+
+            <p class="text-center mt-3 mb-0"
+               style="font-size:11px;color:#718579;">
+                <i class="bi bi-shield-lock-fill me-1"></i>
+                Secure Account Registration
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    function toggleRegisterPassword() {
+        const password = document.getElementById("password");
+        const eye = document.getElementById("registerEye");
+
+        if (!password || !eye) return;
+
+        if (password.type === "password") {
+            password.type = "text";
+            eye.classList.remove("bi-eye");
+            eye.classList.add("bi-eye-slash");
+        } else {
+            password.type = "password";
+            eye.classList.remove("bi-eye-slash");
+            eye.classList.add("bi-eye");
+        }
+    }
+</script>
+
+{% endblock %}

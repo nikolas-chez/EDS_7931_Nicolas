@@ -1,0 +1,735 @@
+
+{% extends "base.html" %}
+
+{% block title %}Research Dashboard | ENV-03{% endblock %}
+
+{% block content %}
+
+<style>
+/* ======================================
+   OZONE AFTER HOURS - RESEARCH DASHBOARD
+====================================== */
+
+.dashboard-page {
+    --d-bg: #07110D;
+    --d-panel: #10251B;
+    --d-panel2: #0B1B12;
+    --d-green: #9BFF36;
+    --d-text: #F0FFF4;
+    --d-muted: #A8BDAF;
+    --d-border: rgba(155,255,54,.18);
+
+    color: var(--d-text) !important;
+    padding-top: 25px;
+    padding-bottom: 50px;
+}
+
+.dashboard-page,
+.dashboard-page * {
+    box-sizing: border-box;
+}
+
+.dashboard-page p,
+.dashboard-page small {
+    color: var(--d-muted);
+}
+
+.dashboard-page h1,
+.dashboard-page h2,
+.dashboard-page h3,
+.dashboard-page h4,
+.dashboard-page h5,
+.dashboard-page h6 {
+    color: var(--d-text);
+}
+
+.dashboard-page .text-white {
+    color: var(--d-text) !important;
+}
+
+/* HEADER */
+
+.dashboard-header {
+    position: relative;
+    overflow: hidden;
+    padding: 42px;
+    border-radius: 20px;
+    background: linear-gradient(135deg,#153B25,#0B1B12 65%,#07110D) !important;
+    border: 1px solid rgba(155,255,54,.3);
+    box-shadow: 0 12px 35px rgba(0,0,0,.25);
+    margin-bottom: 30px;
+}
+
+.dashboard-header::after {
+    content: "";
+    position: absolute;
+    width: 230px;
+    height: 230px;
+    right: -70px;
+    top: -90px;
+    border-radius: 50%;
+    background: rgba(155,255,54,.08);
+    filter: blur(30px);
+}
+
+.dashboard-tag {
+    display: inline-block;
+    padding: 8px 14px;
+    border-radius: 30px;
+    border: 1px solid rgba(155,255,54,.3);
+    background: rgba(155,255,54,.08);
+    color: var(--d-green) !important;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.dashboard-header h1 {
+    color: var(--d-green) !important;
+    font-weight: 900;
+    font-size: clamp(30px,5vw,48px);
+    letter-spacing: -1px;
+    margin-bottom: 10px;
+}
+
+.dashboard-header h5 {
+    color: var(--d-text) !important;
+}
+
+.dashboard-header p {
+    color: #C1D8C8 !important;
+}
+
+/* SECTION HEADINGS */
+
+.dashboard-section-title {
+    color: var(--d-green) !important;
+    font-weight: 800;
+    margin-bottom: 18px;
+}
+
+.dashboard-section-title i {
+    margin-right: 8px;
+}
+
+.dashboard-status {
+    color: var(--d-green) !important;
+    font-weight: 800;
+}
+
+/* STAT CARDS */
+
+.stat-card {
+    height: 100%;
+    min-height: 145px;
+    padding: 23px;
+    border-radius: 15px;
+    background: #10251B !important;
+    border: 1px solid var(--d-border);
+    transition: .3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--d-green);
+    box-shadow: 0 8px 25px rgba(155,255,54,.08);
+}
+
+.stat-card h6 {
+    color: var(--d-muted) !important;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.stat-card h2 {
+    color: var(--d-green) !important;
+    font-size: 31px;
+    font-weight: 900;
+    margin: 13px 0 5px;
+}
+
+/* SECTION PANELS */
+
+.section-card {
+    background: #10251B !important;
+    border: 1px solid var(--d-border) !important;
+    border-radius: 17px;
+    padding: 27px;
+    margin-bottom: 25px;
+    box-shadow: 0 8px 25px rgba(0,0,0,.16);
+}
+
+.section-card > h4 {
+    color: var(--d-green) !important;
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.section-card > p {
+    color: var(--d-muted) !important;
+}
+
+.section-card hr {
+    border-color: var(--d-border);
+}
+
+/* FINDINGS */
+
+.finding-box {
+    height: 100%;
+    padding: 22px;
+    border-radius: 13px;
+    background: #0B1B12 !important;
+    border: 1px solid var(--d-border);
+}
+
+.finding-box h6 {
+    color: var(--d-muted) !important;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.finding-box h3 {
+    color: var(--d-green) !important;
+    font-size: 32px;
+    font-weight: 900;
+    margin: 12px 0;
+}
+
+.finding-box p {
+    color: var(--d-muted) !important;
+}
+
+/* INTERPRETATION */
+
+.interpretation {
+    margin-top: 18px;
+    padding: 17px 19px;
+    background: rgba(155,255,54,.055) !important;
+    border: 1px solid rgba(155,255,54,.13);
+    border-left: 4px solid var(--d-green);
+    border-radius: 9px;
+    color: #D8EBDD !important;
+    line-height: 1.8;
+}
+
+.interpretation strong {
+    color: var(--d-green) !important;
+}
+
+/* TABLES */
+
+.dashboard-table-wrapper {
+    overflow-x: auto;
+    margin-top: 18px;
+    border: 1px solid var(--d-border);
+    border-radius: 12px;
+    background: #0B1B12 !important;
+}
+
+.dashboard-table {
+    width: 100%;
+    min-width: 520px;
+    margin: 0 !important;
+    border-collapse: collapse;
+    background: #0B1B12 !important;
+    color: var(--d-text) !important;
+}
+
+.dashboard-table thead th {
+    background: #173B26 !important;
+    color: var(--d-green) !important;
+    border: 1px solid var(--d-border) !important;
+    padding: 16px;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .7px;
+    white-space: nowrap;
+}
+
+.dashboard-table tbody td {
+    background: #0D2016 !important;
+    color: #E3F2E7 !important;
+    border: 1px solid rgba(155,255,54,.12) !important;
+    padding: 16px;
+    vertical-align: middle;
+}
+
+.dashboard-table tbody tr:nth-child(even) td {
+    background: #11291B !important;
+}
+
+.dashboard-table tbody tr:hover td {
+    background: #1B3825 !important;
+    color: #FFFFFF !important;
+}
+
+.dashboard-table tbody td:first-child {
+    color: var(--d-green) !important;
+    font-weight: 800;
+}
+
+/* VISUALIZATION CARDS */
+
+.visual-card {
+    height: 100%;
+    padding: 17px;
+    border-radius: 13px;
+    background: #0B1B12 !important;
+    border: 1px solid var(--d-border);
+}
+
+.visual-card h6 {
+    color: var(--d-green) !important;
+    font-size: 13px;
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.visual-card p {
+    color: var(--d-muted) !important;
+}
+
+.chart-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    border: 1px solid var(--d-border);
+    background: #0B1B12;
+    transition: .3s ease;
+}
+
+.chart-image:hover {
+    border-color: var(--d-green);
+    transform: translateY(-3px);
+}
+
+/* HTML ANIMATION PLAYER */
+
+.animation-frame {
+    display: block;
+    width: 100%;
+    height: 440px;
+    border: 1px solid var(--d-border);
+    border-radius: 10px;
+    background: #FFFFFF;
+}
+
+.animation-note {
+    color: var(--d-muted) !important;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* REFRESH BUTTON */
+
+.dashboard-refresh {
+    background: var(--d-green) !important;
+    color: #07110D !important;
+    border: 1px solid var(--d-green) !important;
+    border-radius: 9px;
+    padding: 12px 20px;
+    font-weight: 900;
+    transition: .3s ease;
+}
+
+.dashboard-refresh:hover {
+    background: #00F5A0 !important;
+    border-color: #00F5A0 !important;
+    color: #07110D !important;
+    transform: translateY(-2px);
+    box-shadow: 0 0 18px rgba(155,255,54,.2);
+}
+
+/* WARNING */
+
+.dashboard-page .alert-warning {
+    background: #302A12 !important;
+    color: #FFE7A3 !important;
+    border: 1px solid #88712A !important;
+    border-radius: 13px;
+    padding: 25px;
+}
+
+.dashboard-page .alert-warning h4,
+.dashboard-page .alert-warning p {
+    color: #FFE7A3 !important;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px) {
+    .dashboard-header {
+        padding: 27px;
+    }
+
+    .section-card {
+        padding: 19px;
+    }
+
+    .stat-card {
+        padding: 18px;
+    }
+
+    .animation-frame {
+        height: 360px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .dashboard-page *:not(iframe),
+    .dashboard-page *:not(iframe)::before,
+    .dashboard-page *:not(iframe)::after {
+        transition: none !important;
+    }
+}
+</style>
+
+<div class="container dashboard-page">
+
+{% if results %}
+
+    <!-- HEADER -->
+
+    <div class="dashboard-header">
+        <span class="dashboard-tag">
+            ENV-03 / RESEARCH MONITORING SYSTEM
+        </span>
+
+        <h1>OZONE AFTER HOURS</h1>
+
+        <h5>Environmental Research Dashboard</h5>
+
+        <p class="mb-1">
+            A Statistical Analysis of Diurnal Ground-Level Ozone Patterns
+        </p>
+
+        <p class="mb-0">
+            CASTNET Monitoring Station NEC602 | 2024
+        </p>
+    </div>
+
+    <!-- OVERVIEW -->
+
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+
+        <div>
+            <h4 class="dashboard-section-title mb-2">
+                <i class="bi bi-speedometer2"></i>Research Overview
+            </h4>
+
+            <p class="mb-0">
+                Current status:
+                <strong class="dashboard-status">{{ results.status }}</strong>
+            </p>
+        </div>
+
+        <form method="POST" action="{{ url_for('run_analysis') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <button type="submit" class="dashboard-refresh">
+                <i class="bi bi-arrow-clockwise me-2"></i>
+                Run Analysis / Refresh
+            </button>
+        </form>
+    </div>
+
+    <!-- STATISTICAL SUMMARY -->
+
+    <h4 class="dashboard-section-title">
+        <i class="bi bi-bar-chart-fill"></i>Statistical Summary
+    </h4>
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-3 col-sm-6">
+            <div class="stat-card">
+                <h6>Primary Records</h6>
+                <h2>{{ results.analysis.primary_records }}</h2>
+                <small>QA Level 3</small>
+            </div>
+        </div>
+
+        <div class="col-md-3 col-sm-6">
+            <div class="stat-card">
+                <h6>Sensitivity Records</h6>
+                <h2>{{ results.analysis.sensitivity_records }}</h2>
+                <small>QA Levels 1 and 3</small>
+            </div>
+        </div>
+
+        <div class="col-md-3 col-sm-6">
+            <div class="stat-card">
+                <h6>Primary Mean Ozone</h6>
+                <h2>{{ "%.2f"|format(results.analysis.primary_statistics.OZONE.mean) }}</h2>
+                <small>Parts per billion (ppb)</small>
+            </div>
+        </div>
+
+        <div class="col-md-3 col-sm-6">
+            <div class="stat-card">
+                <h6>Sensitivity Mean</h6>
+                <h2>{{ "%.2f"|format(results.analysis.sensitivity_statistics.OZONE.mean) }}</h2>
+                <small>Parts per billion (ppb)</small>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- DIURNAL FINDINGS -->
+
+    <div class="section-card">
+        <h4>
+            <i class="bi bi-clock-history me-2"></i>
+            Diurnal Ozone Findings
+        </h4>
+
+        <div class="row g-3 mt-2">
+
+            <div class="col-md-6">
+                <div class="finding-box">
+                    <h6>Lowest Hourly Mean</h6>
+                    <h3>37.02 ppb</h3>
+                    <p class="mb-0">Recorded at approximately 6:00 AM.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="finding-box">
+                    <h6>Highest Hourly Mean</h6>
+                    <h3>42.92 ppb</h3>
+                    <p class="mb-0">Recorded at approximately 2:00 PM.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="interpretation">
+            <strong>Interpretation:</strong>
+            The hourly profile shows that average ozone concentrations
+            generally increase from the morning toward the afternoon.
+            This pattern is consistent with daytime photochemical ozone
+            formation.
+        </div>
+    </div>
+
+    <!-- CORRELATION ANALYSIS -->
+
+    <div class="section-card">
+        <h4>
+            <i class="bi bi-graph-up-arrow me-2"></i>
+            Correlation Analysis
+        </h4>
+
+        <p>Pearson correlation coefficients using the primary dataset.</p>
+
+        <div class="dashboard-table-wrapper">
+            <table class="dashboard-table">
+                <thead>
+                    <tr>
+                        <th>Environmental Variable</th>
+                        <th>Correlation (r)</th>
+                        <th>Interpretation</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Temperature</td>
+                        <td>{{ "%.3f"|format(results.analysis.correlations.OZONE.TEMPERATURE) }}</td>
+                        <td>Positive association</td>
+                    </tr>
+
+                    <tr>
+                        <td>Solar Radiation</td>
+                        <td>{{ "%.3f"|format(results.analysis.correlations.OZONE.SOLAR_RADIATION) }}</td>
+                        <td>Positive association</td>
+                    </tr>
+
+                    <tr>
+                        <td>Relative Humidity</td>
+                        <td>{{ "%.3f"|format(results.analysis.correlations.OZONE.RELATIVE_HUMIDITY) }}</td>
+                        <td>Negative association</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="interpretation">
+            <strong>Interpretation:</strong>
+            Ozone has a positive correlation with temperature and solar
+            radiation, while relative humidity has a negative correlation.
+            These relationships describe statistical associations and do
+            not independently establish causation.
+        </div>
+    </div>
+
+    <!-- DATA QUALITY -->
+
+    <div class="section-card">
+        <h4>
+            <i class="bi bi-shield-check me-2"></i>
+            Data Quality and Validation
+        </h4>
+
+        <p>
+            Validation Status:
+            <strong class="dashboard-status">{{ results.validation.status }}</strong>
+        </p>
+
+        <div class="dashboard-table-wrapper">
+            <table class="dashboard-table">
+                <thead>
+                    <tr>
+                        <th>Dataset</th>
+                        <th>Outliers Flagged</th>
+                        <th>Quality Level</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Primary Dataset</td>
+                        <td>{{ results.cleaning.primary.flagged_outliers }}</td>
+                        <td>QA Level 3</td>
+                    </tr>
+
+                    <tr>
+                        <td>Sensitivity Dataset</td>
+                        <td>{{ results.cleaning.sensitivity.flagged_outliers }}</td>
+                        <td>QA Levels 1 and 3</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="interpretation">
+            Outliers are flagged for investigation rather than automatically
+            removed. The primary dataset uses QA Level 3 records, while the
+            sensitivity dataset also includes eligible QA Level 1 records.
+        </div>
+    </div>
+
+    <!-- STATIC VISUALIZATIONS -->
+
+    <div class="section-card">
+        <h4>
+            <i class="bi bi-bar-chart-line me-2"></i>
+            Research Visualizations
+        </h4>
+
+        <p>Static graphs generated from the processed environmental data.</p>
+
+        <div class="row g-4 mt-2">
+
+            <div class="col-md-6">
+                <div class="visual-card">
+                    <h6>1. Hourly Ozone Profile</h6>
+                    <img src="{{ url_for('static', filename='images/graphs/01_hourly_ozone_profile.png') }}"
+                         class="chart-image" alt="Hourly ozone profile">
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="visual-card">
+                    <h6>2. Monthly Ozone Variation</h6>
+                    <img src="{{ url_for('static', filename='images/graphs/02_monthly_ozone_variation.png') }}"
+                         class="chart-image" alt="Monthly ozone variation">
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="visual-card">
+                    <h6>3. Ozone by Sunlight Condition</h6>
+                    <img src="{{ url_for('static', filename='images/graphs/03_sunlit_comparison.png') }}"
+                         class="chart-image" alt="Ozone by sunlight condition">
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="visual-card">
+                    <h6>4. Ozone vs Temperature</h6>
+                    <img src="{{ url_for('static', filename='images/graphs/04_ozone_vs_temperature.png') }}"
+                         class="chart-image" alt="Ozone versus temperature">
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ANIMATED DATA VISUALIZATIONS -->
+
+    <div class="section-card">
+        <h4>
+            <i class="bi bi-play-circle me-2"></i>
+            Animated Data Visualizations
+        </h4>
+
+        <p>
+            Interactive time-based visualizations with playback controls.
+        </p>
+
+        <div class="row g-4 mt-2">
+
+            <div class="col-md-6">
+                <div class="visual-card">
+                    <h6>5. Daily Ozone Progression</h6>
+
+                    <iframe
+                        src="{{ url_for('static', filename='animations/05_daily_ozone_progression.html') }}"
+                        class="animation-frame"
+                        title="Daily ozone progression animation"
+                        loading="lazy">
+                    </iframe>
+
+                    <p class="animation-note mt-3 mb-0">
+                        Displays daily hourly ozone concentration patterns
+                        throughout 2024. Use the embedded controls to play,
+                        pause, and navigate through the animation.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="visual-card">
+                    <h6>6. Monthly Ozone Heatmap</h6>
+
+                    <iframe
+                        src="{{ url_for('static', filename='animations/06_monthly_ozone_heatmap.html') }}"
+                        class="animation-frame"
+                        title="Monthly hourly ozone heatmap animation"
+                        loading="lazy">
+                    </iframe>
+
+                    <p class="animation-note mt-3 mb-0">
+                        Reveals monthly hourly ozone patterns across 2024.
+                        Gray cells indicate unavailable observations.
+                        Use the embedded controls to play, pause, and
+                        navigate through the months.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+{% else %}
+
+    <div class="alert alert-warning mt-4">
+        <h4>Research Results Unavailable</h4>
+        <p class="mb-0">
+            Please check the dataset files or run the analysis again.
+        </p>
+    </div>
+
+{% endif %}
+
+</div>
+
+{% endblock %}
