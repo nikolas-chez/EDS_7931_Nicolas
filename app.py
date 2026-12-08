@@ -33,12 +33,18 @@ app = Flask(__name__, instance_relative_config=True)
 # CREATE REQUIRED DIRECTORIES
 # ==========================================
 
+OUTPUT_DIR = os.path.join(app.root_path, 'outputs')
+
 GRAPH_DIR = os.path.join(
-    app.static_folder, 'images', 'graphs'
+    OUTPUT_DIR, 'static', 'graphs'
 )
 
 ANIMATION_DIR = os.path.join(
-    app.static_folder, 'animations'
+    OUTPUT_DIR, 'animations'
+)
+
+TABLE_DIR = os.path.join(
+    OUTPUT_DIR, 'tables'
 )
 
 UPLOAD_DIR = os.path.join(
@@ -47,6 +53,7 @@ UPLOAD_DIR = os.path.join(
 
 os.makedirs(GRAPH_DIR, exist_ok=True)
 os.makedirs(ANIMATION_DIR, exist_ok=True)
+os.makedirs(TABLE_DIR, exist_ok=True)
 os.makedirs(UPLOAD_DIR, exist_ok=True)
 
 
@@ -568,3 +575,45 @@ if __name__ == '__main__':
         db.create_all()
 
     app.run(debug=False)
+# ==========================================
+# PROTECTED RESEARCH FILE DELIVERY
+# ==========================================
+
+@app.route('/research-file/<path:filename>')
+@login_required
+def research_file(filename):
+
+    allowed_directories = {
+        'graphs': GRAPH_DIR,
+        'animations': ANIMATION_DIR,
+        'tables': TABLE_DIR
+    }
+
+    parts = filename.replace('\\', '/').split('/')
+
+    if len(parts) < 2:
+        abort(404)
+
+    category = parts[0]
+
+    if category not in allowed_directories:
+        abort(404)
+
+    relative_path = os.path.join(*parts[1:])
+
+    base_directory = os.path.realpath(
+        allowed_directories[category]
+    )
+
+    file_path = os.path.realpath(
+        os.path.join(base_directory, relative_path)
+    )
+
+    if os.path.commonpath([base_directory, file_path]) != base_directory:
+        abort(404)
+
+    if not os.path.isfile(file_path):
+        abort(404)
+
+    return send_file(file_path, conditional=True)
+
